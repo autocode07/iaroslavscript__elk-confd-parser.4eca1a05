@@ -28,12 +28,8 @@ def parse(text, start=0, end=None):
 
 
 def _parse(text, start, end):  # noqa: C901  # FIXME
-
-    block = _BlockType.NONE
     root = {}
-    current = []
     stack = []
-    action = _ParserAction.NONE
     delta = 0
 
     i = start
@@ -47,7 +43,7 @@ def _parse(text, start, end):  # noqa: C901  # FIXME
             action |= _ParserAction.DROP_VALUE
 
         elif block == _BlockType.COMMENT:
-            action |= _ParserAction.IGNORE_SYMBOL
+            pass
 
         elif block == _BlockType.STRING:
             if c == "\"":
@@ -65,7 +61,7 @@ def _parse(text, start, end):  # noqa: C901  # FIXME
             action |= _ParserAction.DROP_VALUE
 
         elif c.isidentifier():
-            block = _BlockType.VARIABLE
+            pass
 
         else:
             action |= _ParserAction.IGNORE_SYMBOL
@@ -80,7 +76,6 @@ def _parse(text, start, end):  # noqa: C901  # FIXME
                 _drop_stack(root, stack)
 
             action &= ~_ParserAction.DROP_VALUE
-            block = _BlockType.NONE
 
         if block != _BlockType.COMMENT and block != _BlockType.STRING:
             if c == '[':                    # Today I have no time to fix it
