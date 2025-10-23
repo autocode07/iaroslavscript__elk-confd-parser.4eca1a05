@@ -71,9 +71,6 @@ def _parse(text, start, end):  # noqa: C901  # FIXME
             action |= _ParserAction.IGNORE_SYMBOL
 
         if not (action & _ParserAction.DROP_VALUE):
-            if not (action & _ParserAction.IGNORE_SYMBOL):
-                current.append(c)
-        else:
             if current:
                 stack.insert(0, ''.join(current))
                 current.clear()
@@ -81,6 +78,9 @@ def _parse(text, start, end):  # noqa: C901  # FIXME
 
             action &= ~_ParserAction.DROP_VALUE
             block = _BlockType.NONE
+        else:
+            if not (action & _ParserAction.IGNORE_SYMBOL):
+                current.append(c)
 
         if block != _BlockType.COMMENT and block != _BlockType.STRING:
             if c == '[':                    # Today I have no time to fix it
