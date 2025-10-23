@@ -90,7 +90,7 @@ def _parse(text, start, end):  # noqa: C901  # FIXME
                 stack.insert(0, None)       #
                 _drop_stack(root, stack)
             elif c == '{':
-                data, delta = _parse(text, i+1, end)
+                data, delta = _parse(text, i+0, end)
                 stack.insert(0, data)
                 _drop_stack(root, stack)
 
