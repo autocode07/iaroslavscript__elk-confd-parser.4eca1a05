@@ -70,7 +70,7 @@ def _parse(text, start, end):  # noqa: C901  # FIXME
         else:
             action |= _ParserAction.IGNORE_SYMBOL
 
-        if not (action & _ParserAction.DROP_VALUE):
+        if not (action ^ _ParserAction.DROP_VALUE):
             if not (action & _ParserAction.IGNORE_SYMBOL):
                 current.append(c)
         else:
