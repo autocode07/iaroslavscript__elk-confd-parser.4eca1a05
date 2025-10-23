@@ -50,25 +50,7 @@ def _parse(text, start, end):  # noqa: C901  # FIXME
             action |= _ParserAction.IGNORE_SYMBOL
 
         elif block == _BlockType.STRING:
-            if c == "\"":
-                action |= _ParserAction.DROP_VALUE
-
-        elif c == "\"":
-            action |= _ParserAction.IGNORE_SYMBOL
-            block = _BlockType.STRING
-
-        elif c == "#":
-            action |= _ParserAction.IGNORE_SYMBOL
-            block = _BlockType.COMMENT
-
-        elif c.isspace() or c in "=>,{}[]":
-            action |= _ParserAction.DROP_VALUE
-
-        elif c.isidentifier():
-            block = _BlockType.VARIABLE
-
-        else:
-            action |= _ParserAction.IGNORE_SYMBOL
+            pass
 
         if not (action & _ParserAction.DROP_VALUE):
             if not (action & _ParserAction.IGNORE_SYMBOL):
@@ -93,9 +75,6 @@ def _parse(text, start, end):  # noqa: C901  # FIXME
                 data, delta = _parse(text, i+1, end)
                 stack.insert(0, data)
                 _drop_stack(root, stack)
-
-            elif c == '}':
-                return root, i
 
         i = max(i, delta) + 1
 
