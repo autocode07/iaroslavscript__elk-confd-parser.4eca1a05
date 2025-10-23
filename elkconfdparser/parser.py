@@ -18,12 +18,10 @@ class _ParserAction(enum.IntFlag):
 
 
 def parse(text, start=0, end=None):
-
+    """TODO: Implement this function"""
     if end is None:
-        end = len(text)-1
-
-    result = _parse(text, start, end)[0]
-
+        end = len(text) - 1
+    result, _ = _parse(text, start, end)
     return result
 
 
